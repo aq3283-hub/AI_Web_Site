@@ -268,7 +268,7 @@
   <main class="page">
     <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>PRODUCTION PLANNING</p>
     <h1>良率需求換算</h1>
-    <p class="intro">輸入專案需求與生產條件，即時估算毛需求 Wafer 與 CST 數量。</p>
+    <p class="intro">輸入專案需求與生產條件，即時換算 Wafer Request。</p>
 
     <div class="workspace">
       <section class="panel" aria-labelledby="input-title">
@@ -287,18 +287,18 @@
               <input id="pep" name="pep" type="text" placeholder="輸入 PEP" autocomplete="off" required>
             </div>
             <div class="field field-wide">
-              <label for="demand-die">需求 Die <span class="required">*</span></label>
+              <label for="die-demand">Die Demand <span class="required">*</span></label>
               <div class="input-unit">
-                <input id="demand-die" name="demand-die" type="number" min="1" step="1" inputmode="numeric" placeholder="輸入需求良品 Die 數" required>
+                <input id="die-demand" name="die-demand" type="number" min="1" step="1" inputmode="numeric" placeholder="輸入 Die Demand" required>
                 <span class="unit">顆</span>
               </div>
               <p class="helper">預計交付的良品 Die 總數。</p>
             </div>
             <div class="field">
-              <label for="die-qty">Die qty <span class="required">*</span></label>
+              <label for="die-per-wafer">Die/Wafer <span class="required">*</span></label>
               <div class="input-unit">
-                <input id="die-qty" name="die-qty" type="number" min="1" step="1" inputmode="numeric" placeholder="例如：800" required>
-                <span class="unit">Die / Wafer</span>
+                <input id="die-per-wafer" name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" placeholder="例如：800" required>
+                <span class="unit">Die</span>
               </div>
             </div>
             <div class="field">
@@ -309,12 +309,12 @@
               </div>
             </div>
             <div class="field field-wide">
-              <label for="wafer-per-cst">Wafer / CST <span class="required">*</span></label>
+              <label for="wafer-request">Wafer Request</label>
               <div class="input-unit">
-                <input id="wafer-per-cst" name="wafer-per-cst" type="number" min="1" step="1" inputmode="numeric" placeholder="輸入每個 CST 可裝載的 Wafer 數" required>
-                <span class="unit">片 / CST</span>
+                <input id="wafer-request" name="wafer-request" type="text" placeholder="自動計算" readonly aria-live="polite">
+                <span class="unit">片</span>
               </div>
-              <p class="helper">依實際 CST 裝載規格填寫。</p>
+              <p class="helper">依 Die Demand、良率及 Die/Wafer 自動計算。</p>
             </div>
           </div>
         </div>
@@ -327,14 +327,13 @@
         </div>
         <div class="result-content">
           <div id="result-output">
-            <div class="empty-state">請填入 Project、PEP、需求 Die、Die qty、良率及 Wafer / CST，即可查看毛需求。</div>
+            <div class="empty-state">請填入 Project、PEP、Die Demand、Die/Wafer 及良率，即可查看 Wafer Request。</div>
           </div>
           <div class="formula">
             <strong>換算方式</strong>
-            毛需求 Wafer = 向上取整（需求 Die ÷（良率 ÷ 100）÷ Die qty）<br>
-            CST 需求 = 向上取整（毛需求 Wafer ÷ Wafer / CST）
+            Wafer Request = ［Die Demand ÷（良率 ÷ 100）÷ Die/Wafer］
           </div>
-          <p class="footer-note">數量皆採無條件進位，實際投片規劃請依製程與封裝規範確認。</p>
+          <p class="footer-note">Wafer Request 依公式顯示計算結果，實際投片規劃請依製程規範確認。</p>
         </div>
       </section>
     </div>
@@ -344,10 +343,10 @@
     const fields = {
       project: document.getElementById("project"),
       pep: document.getElementById("pep"),
-      demandDie: document.getElementById("demand-die"),
-      dieQty: document.getElementById("die-qty"),
+      dieDemand: document.getElementById("die-demand"),
+      diePerWafer: document.getElementById("die-per-wafer"),
       yield: document.getElementById("yield"),
-      waferPerCst: document.getElementById("wafer-per-cst")
+      waferRequest: document.getElementById("wafer-request")
     };
     const output = document.getElementById("result-output");
     const projectSummary = document.getElementById("result-project");
@@ -363,10 +362,9 @@
     }
 
     function updateResult() {
-      const demandDie = readPositiveNumber(fields.demandDie);
-      const dieQty = readPositiveNumber(fields.dieQty);
+      const dieDemand = readPositiveNumber(fields.dieDemand);
+      const diePerWafer = readPositiveNumber(fields.diePerWafer);
       const yieldPercent = readPositiveNumber(fields.yield, 100);
-      const waferPerCst = readPositiveNumber(fields.waferPerCst);
       const project = fields.project.value.trim();
       const pep = fields.pep.value.trim();
 
@@ -374,30 +372,27 @@
         ? [project, pep ? `PEP ${pep}` : ""].filter(Boolean).join(" · ")
         : "等待輸入需求資料";
 
-      if (!project || !pep || demandDie === null || dieQty === null || yieldPercent === null || waferPerCst === null) {
-        output.innerHTML = '<div class="empty-state">請填入 Project、PEP、需求 Die、Die qty、良率及 Wafer / CST，即可查看毛需求。</div>';
+      if (!project || !pep || dieDemand === null || diePerWafer === null || yieldPercent === null) {
+        fields.waferRequest.value = "";
+        output.innerHTML = '<div class="empty-state">請填入 Project、PEP、Die Demand、Die/Wafer 及良率，即可查看 Wafer Request。</div>';
         return;
       }
 
       const yieldRatio = yieldPercent / 100;
-      const goodDieTarget = Math.ceil(demandDie);
-      const grossDieNeeded = Math.ceil(goodDieTarget / yieldRatio);
-      const theoreticalWafers = grossDieNeeded / dieQty;
-      const grossWafers = Math.ceil(theoreticalWafers);
-      const cstCount = Math.ceil(grossWafers / waferPerCst);
-      const loadedWafers = cstCount * waferPerCst;
+      const theoreticalWafers = dieDemand / yieldRatio / diePerWafer;
+      const waferRequest = theoreticalWafers;
+      fields.waferRequest.value = numberFormat.format(waferRequest);
 
       output.innerHTML = `
         <div class="primary-result">
-          <div class="result-label">毛需求 Wafer</div>
-          <div class="result-number"><strong>${integerFormat.format(grossWafers)}</strong><span>片</span></div>
+          <div class="result-label">Wafer Request</div>
+          <div class="result-number"><strong>${numberFormat.format(waferRequest)}</strong><span>片</span></div>
         </div>
         <ul class="result-list">
-          <li class="result-row"><span>CST 需求</span><strong>${integerFormat.format(cstCount)} 個</strong></li>
-          <li class="result-row"><span>需求 Die</span><strong>${integerFormat.format(goodDieTarget)} 顆</strong></li>
-          <li class="result-row"><span>含良率毛需求 Die</span><strong>${integerFormat.format(grossDieNeeded)} 顆</strong></li>
-          <li class="result-row"><span>未進位 Wafer 需求</span><strong>${numberFormat.format(theoreticalWafers)} 片</strong></li>
-          <li class="result-row"><span>CST 可裝載 Wafer</span><strong>${integerFormat.format(loadedWafers)} 片</strong></li>
+          <li class="result-row"><span>Die Demand</span><strong>${integerFormat.format(dieDemand)} 顆</strong></li>
+          <li class="result-row"><span>Die/Wafer</span><strong>${integerFormat.format(diePerWafer)} Die</strong></li>
+          <li class="result-row"><span>良率</span><strong>${numberFormat.format(yieldPercent)}%</strong></li>
+          <li class="result-row"><span>Wafer Request 公式計算值</span><strong>${numberFormat.format(waferRequest)} 片</strong></li>
         </ul>
       `;
     }
