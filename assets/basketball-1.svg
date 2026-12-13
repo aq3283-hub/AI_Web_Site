@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset=".55" stop-color="#a82b12"/><stop offset="1" stop-color="#ffb21c"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#b)"/><path d="M0 470L800 340V600H0Z" fill="#dca95b" opacity=".55"/><circle cx="620" cy="135" r="58" fill="#ff7a18"/><path d="M620 77V193M562 135H678M579 94A58 58 0 0 1 661 176M661 94A58 58 0 0 1 579 176" fill="none" stroke="#5e1d12" stroke-width="8"/>
+  <g fill="#111827" stroke="#ffc21c" stroke-width="5"><circle cx="250" cy="130" r="42"/><path d="M245 172L195 290L285 290L318 210Z"/><path d="M205 286L155 390M282 287L340 388M228 170L145 230M278 184L355 145" fill="none" stroke-width="28" stroke-linecap="round"/><path d="M155 390L120 470M340 388L385 470" fill="none" stroke-width="34" stroke-linecap="round"/><circle cx="355" cy="145" r="34" fill="#ff7a18" stroke="#111827"/></g>
+  <path d="M55 520H745" stroke="#fff8e8" stroke-width="12" opacity=".55"/><text x="55" y="72" fill="#fff8e8" font-family="Arial,sans-serif" font-size="42" font-weight="900">EXPLODE!</text>
+</svg>

@@ -3,501 +3,906 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b24">
-  <title>良率需求換算</title>
+  <meta name="theme-color" content="#ff3d00">
+  <title>籃球無球跑動訓練</title>
   <style>
+    /* CSS:BASE-START */
     :root {
       color-scheme: dark;
-      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
-      color: #edfaff;
-      background: #071b24;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      --muted: #9dc1cb;
-      --line: rgba(94, 196, 210, .18);
-      --gold: #56b9c8;
-      --gold-light: #91dce6;
-      --gold-dark: #247f96;
+      --ink: #fff8e8;
+      --muted: #d1c9b8;
+      --navy: #111827;
+      --navy-soft: #182238;
+      --orange: #ff3d00;
+      --gold: #ffc21c;
+      --line: rgba(255, 194, 28, 0.18);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       min-width: 320px;
-      min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 86% 0%, rgba(56, 182, 200, .16), transparent 34rem),
-        radial-gradient(ellipse at 12% 100%, rgba(30, 127, 145, .14), transparent 30rem),
-        linear-gradient(160deg, #071b24 0%, #092a35 55%, #071b24 100%);
+        radial-gradient(circle at 85% 8%, rgba(255, 61, 0, 0.18), transparent 24rem),
+        linear-gradient(135deg, #111827 0%, #171f34 58%, #101623 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      text-rendering: optimizeLegibility;
     }
 
-    .page {
+    .container {
       width: min(1120px, calc(100% - 40px));
       margin: 0 auto;
-      padding: 48px 0 56px;
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 12px;
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
       color: var(--gold);
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .13em;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
     }
 
-    .eyebrow-mark {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      box-shadow: 0 0 18px rgba(86, 185, 200, .24);
-      transform: rotate(45deg);
-    }
-
-    h1 {
+    .section-title {
       margin: 0;
-      font-size: clamp(28px, 4vw, 38px);
-      letter-spacing: -.04em;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.12;
     }
+    /* CSS:BASE-END */
 
-    .intro {
-      margin: 10px 0 30px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .panel {
-      overflow: hidden;
-      border: 1px solid rgba(94, 196, 210, .16);
-      border-radius: 16px;
-      background: rgba(10, 43, 53, .94);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, .32);
-    }
-
-    .panel-heading {
-      padding: 22px 24px 18px;
+    /* CSS:NAV-START */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       border-bottom: 1px solid var(--line);
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(14px);
     }
 
-    .panel-heading h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .panel-heading p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .form-content { padding: 18px 24px 24px; }
-
-    .input-table-scroll { overflow-x: auto; }
-
-    .input-table {
-      width: 100%;
-      min-width: 940px;
-      border-collapse: separate;
-      border-spacing: 8px 10px;
-      table-layout: fixed;
-    }
-
-    .input-table th {
-      padding: 0 4px;
-      color: #b4d7df;
-      font-size: 13px;
-      font-weight: 650;
-      text-align: left;
-    }
-
-    .input-table th:first-child { width: 42px; }
-    .input-table th:nth-child(2) { width: 22%; }
-    .input-table th:nth-child(3) { width: 18%; }
-    .input-table th:nth-child(4),
-    .input-table th:nth-child(5) { width: 15%; }
-    .input-table th:nth-child(6) { width: 20%; }
-    .input-table td { padding: 0; }
-    .input-table input { min-width: 0; }
-    .row-number {
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .required { color: var(--gold-light); }
-
-    input {
-      width: 100%;
-      height: 44px;
-      padding: 0 12px;
-      border: 1px solid rgba(94, 196, 210, .24);
-      border-radius: 8px;
-      outline: none;
-      background: #071f29;
-      color: #edfaff;
-      font: inherit;
-      font-size: 14px;
-      transition: border-color .15s, box-shadow .15s;
-    }
-
-    input::placeholder { color: #668c99; }
-
-    input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(86, 185, 200, .14);
-    }
-
-    .form-actions {
+    .nav-inner {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-top: 12px;
+      justify-content: space-between;
+      min-height: 72px;
     }
 
-    .query-button {
-      min-width: 112px;
-      height: 42px;
-      padding: 0 20px;
-      border: 0;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #06242d;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 650;
+    .nav-brand {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .nav-brand-accent { color: var(--orange); }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 22px;
       cursor: pointer;
     }
 
-    .query-button:hover { background: linear-gradient(135deg, #a8e8ef, #48aabd); }
-    .query-button:focus-visible { outline: 3px solid rgba(145, 220, 230, .30); outline-offset: 2px; }
-    .form-hint, .query-status {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .nav-link:hover { color: var(--gold); }
+    /* CSS:NAV-END */
+
+    /* CSS:HERO-START */
+    .hero {
+      position: relative;
+      min-height: 660px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -100px;
+      top: 80px;
+      border: 36px solid rgba(255, 194, 28, 0.08);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+      padding: 70px 0;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 194, 28, 0.32);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-title {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-title-accent { color: var(--orange); }
+
+    .hero-subtitle {
+      max-width: 650px;
+      margin: 24px 0 32px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.75;
+    }
+
+    .hero-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #ff9700);
+      box-shadow: 0 12px 30px rgba(255, 61, 0, 0.24);
+      color: #211300;
+      font: inherit;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero-action:hover { transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
+    .court-card {
+      position: relative;
+      width: min(360px, 85%);
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(90deg, transparent 49.5%, rgba(255, 194, 28, 0.16) 50%, transparent 50.5%),
+        linear-gradient(rgba(255, 194, 28, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 194, 28, 0.10) 1px, transparent 1px),
+        linear-gradient(145deg, rgba(255, 61, 0, 0.24), rgba(255, 194, 28, 0.05));
+      background-size: auto, 36px 36px, 36px 36px, auto;
+      box-shadow: var(--shadow);
+      transform: rotate(3deg);
+    }
+
+    .court-card::after {
+      content: "MOVE";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      color: rgba(255, 248, 232, 0.16);
+      font-size: 78px;
+      font-weight: 1000;
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+    /* CSS:HERO-END */
+
+    /* CSS:ABOUT-START */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+    }
+
+    .about-story,
+    .about-philosophy {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(24, 34, 56, 0.86);
+      box-shadow: var(--shadow);
+    }
+
+    .about-label {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .about-text {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .about-philosophy {
+      border-top: 4px solid var(--gold);
+    }
+    /* CSS:ABOUT-END */
+
+    /* CSS:SKILLS-START */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .skill-card {
+      min-height: 210px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--navy-soft);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(255, 194, 28, 0.52);
+      transform: translateY(-6px);
+    }
+
+    .skill-number {
+      display: block;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .skill-name {
+      margin: 28px 0 10px;
+      font-size: 21px;
+    }
+
+    .skill-description {
       margin: 0;
       color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    /* CSS:SKILLS-END */
+
+    /* CSS:PROJECTS-START */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--navy-soft), #131b2c);
+      box-shadow: var(--shadow);
+    }
+
+    .project-band {
+      height: 8px;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+    }
+
+    .project-body { padding: 26px; }
+
+    .project-index {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .project-title {
+      margin: 12px 0 10px;
+      font-size: 22px;
+    }
+
+    .project-description {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .project-toggle {
+      margin-top: 18px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--gold);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .project-detail {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      transition: max-height 0.25s;
+    }
+
+    .project-card.is-open .project-detail {
+      max-height: 120px;
+      margin-top: 14px;
+    }
+
+    .basketball-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      min-height: 190px;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--navy-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      display: block;
+      object-fit: cover;
+      filter: saturate(1.12) contrast(1.05);
+      transition: transform 0.35s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(17, 24, 39, 0.72));
+      pointer-events: none;
+    }
+    /* CSS:PROJECTS-END */
+
+    /* CSS:CONTACT-START */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 24px;
+    }
+
+    .contact-card,
+    .form-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(24, 34, 56, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card { padding: 30px; }
+    .form-card { padding: 30px; }
+
+    .contact-item {
+      margin: 18px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .contact-item a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field-full { grid-column: 1 / -1; }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 194, 28, 0.20);
+      border-radius: 9px;
+      outline: none;
+      background: #101725;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    textarea.form-input {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 194, 28, 0.12);
+    }
+
+    .field-error {
+      min-height: 18px;
+      margin: 5px 0 0;
+      color: #ff8066;
       font-size: 12px;
     }
 
-    .result-panel {
-      color: #edfaff;
-      border-color: rgba(145, 220, 230, .36);
-      background:
-        linear-gradient(145deg, rgba(86, 185, 200, .12), transparent 42%),
-        linear-gradient(145deg, #0d3542, #092731);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 226, 150, .08);
+    .submit-button {
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--orange), #db3200);
+      color: white;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
     }
 
-    .result-panel .panel-heading { border-color: rgba(145, 220, 230, .18); }
-    .result-panel .panel-heading p { color: #b4d7df; }
-    .result-panel .panel-heading h2 { color: var(--gold-light); }
-    .result-content { padding: 20px 24px 24px; }
-
-    .primary-result {
-      padding: 4px 0 18px;
-      border-bottom: 1px solid rgba(145, 220, 230, .20);
-    }
-
-    .result-label {
-      color: #b4d7df;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .result-number {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
-      margin-top: 7px;
-    }
-
-    .result-number strong {
-      font-size: clamp(42px, 6vw, 54px);
-      font-weight: 750;
-      letter-spacing: -.05em;
-      line-height: 1.1;
-    }
-
-    .result-number span {
-      color: #b4d7df;
-      font-size: 14px;
-    }
-
-    .result-list { margin: 0; padding: 0; list-style: none; }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(145, 220, 230, .13);
-      color: #b4d7df;
+    .form-status {
+      margin: 14px 0 0;
+      color: var(--gold);
       font-size: 13px;
     }
+    /* CSS:CONTACT-END */
 
-    .result-row:last-child { border-bottom: 0; }
-    .result-row strong { color: var(--gold-light); font-size: 14px; font-weight: 650; text-align: right; }
-
-    .empty-state {
+    /* CSS:FOOTER-START */
+    .footer {
       padding: 24px 0;
-      color: #b4d7df;
-      font-size: 13px;
-      line-height: 1.7;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
     }
 
-    .results-table {
-      width: 100%;
-      border-collapse: collapse;
-      color: #edfaff;
-      font-size: 13px;
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: var(--shadow);
+      color: #1e1400;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
     }
 
-    .results-table th, .results-table td {
-      padding: 12px 10px;
-      border-bottom: 1px solid rgba(145, 220, 230, .16);
-      text-align: left;
-      white-space: nowrap;
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    /* CSS:FOOTER-END */
+
+    /* CSS:RESPONSIVE-START */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { min-height: auto; }
+      .hero-grid { gap: 20px; }
+      .hero-visual { min-height: 350px; }
+      .court-card { max-height: 330px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .basketball-gallery { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .results-table th { color: #b4d7df; font-weight: 600; }
-    .results-table td:last-child { font-weight: 700; text-align: right; }
-    .results-table-wrap { overflow-x: auto; }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .section { padding: 64px 0; }
+      .nav-toggle { display: block; }
 
-    .formula {
-      margin-top: 16px;
-      padding: 12px 13px;
-      border: 1px solid rgba(145, 220, 230, .18);
-      border-radius: 8px;
-      background: rgba(86, 185, 200, .08);
-      color: #b4d7df;
-      font-size: 11px;
-      line-height: 1.7;
-    }
+      .nav-links {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 64px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #111827;
+        box-shadow: var(--shadow);
+      }
 
-    .formula strong {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--gold-light);
-      font-size: 11px;
+      .nav-links.is-open { display: flex; }
+      .nav-link { display: block; padding: 13px 12px; }
+      .hero-grid { padding: 44px 0; }
+      .hero-title { font-size: clamp(44px, 15vw, 66px); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: 160px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
     }
-
-    .footer-note {
-      margin: 17px 0 0;
-      color: #789aa6;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 760px) {
-      .page { width: min(560px, calc(100% - 28px)); padding-top: 32px; }
-      .workspace { gap: 16px; }
-    }
-
-    @media (max-width: 420px) {
-      .panel-heading, .form-content, .result-content { padding-left: 14px; padding-right: 14px; }
-      .form-actions { align-items: flex-start; flex-direction: column; }
-    }
+    /* CSS:RESPONSIVE-END */
   </style>
 </head>
 <body>
-  <main class="page">
-    <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>PRODUCTION PLANNING</p>
-    <h1>良率需求換算</h1>
-    <p class="intro">最多輸入五筆專案資料，按下查詢後換算各專案的 Wafer Request。</p>
+  <!-- SECTION:NAV-START -->
+  <nav class="nav" aria-label="主要導覽">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#"><span class="nav-brand-accent">COURT</span> MOVE</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="開啟導覽選單">☰</button>
+      <ul class="nav-links">
+        <li><a class="nav-link" href=".about">關於教練</a></li>
+        <li><a class="nav-link" href=".skills">課程技巧</a></li>
+        <li><a class="nav-link" href=".projects">課程成果</a></li>
+        <li><a class="nav-link" href=".contact">立即報名</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- SECTION:NAV-END -->
 
-    <form class="workspace" id="project-form" novalidate>
-      <section class="panel" aria-labelledby="input-title">
-        <div class="panel-heading">
-          <h2 id="input-title">專案與生產條件</h2>
-          <p>每列輸入一個專案；未使用的列可留白，已填寫的列需補齊所有欄位。</p>
-        </div>
-        <div class="form-content">
-          <div class="input-table-scroll">
-            <table class="input-table">
-              <thead>
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">Project <span class="required">*</span></th>
-                  <th scope="col">PEP <span class="required">*</span></th>
-                  <th scope="col">Die/Wafer <span class="required">*</span></th>
-                  <th scope="col">良率 (%) <span class="required">*</span></th>
-                  <th scope="col">Die Demand <span class="required">*</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="row-number">1</td>
-                  <td><input name="project" type="text" aria-label="第 1 筆 Project" autocomplete="off"></td>
-                  <td><input name="pep" type="text" aria-label="第 1 筆 PEP" autocomplete="off"></td>
-                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 1 筆 Die/Wafer"></td>
-                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 1 筆良率"></td>
-                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 1 筆 Die Demand"></td>
-                </tr>
-                <tr>
-                  <td class="row-number">2</td>
-                  <td><input name="project" type="text" aria-label="第 2 筆 Project" autocomplete="off"></td>
-                  <td><input name="pep" type="text" aria-label="第 2 筆 PEP" autocomplete="off"></td>
-                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 2 筆 Die/Wafer"></td>
-                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 2 筆良率"></td>
-                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 2 筆 Die Demand"></td>
-                </tr>
-                <tr>
-                  <td class="row-number">3</td>
-                  <td><input name="project" type="text" aria-label="第 3 筆 Project" autocomplete="off"></td>
-                  <td><input name="pep" type="text" aria-label="第 3 筆 PEP" autocomplete="off"></td>
-                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 3 筆 Die/Wafer"></td>
-                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 3 筆良率"></td>
-                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 3 筆 Die Demand"></td>
-                </tr>
-                <tr>
-                  <td class="row-number">4</td>
-                  <td><input name="project" type="text" aria-label="第 4 筆 Project" autocomplete="off"></td>
-                  <td><input name="pep" type="text" aria-label="第 4 筆 PEP" autocomplete="off"></td>
-                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 4 筆 Die/Wafer"></td>
-                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 4 筆良率"></td>
-                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 4 筆 Die Demand"></td>
-                </tr>
-                <tr>
-                  <td class="row-number">5</td>
-                  <td><input name="project" type="text" aria-label="第 5 筆 Project" autocomplete="off"></td>
-                  <td><input name="pep" type="text" aria-label="第 5 筆 PEP" autocomplete="off"></td>
-                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 5 筆 Die/Wafer"></td>
-                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 5 筆良率"></td>
-                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 5 筆 Die Demand"></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="form-actions">
-            <button class="query-button" type="submit">查詢</button>
-            <p class="form-hint">Die Demand 為預計交付的良品 Die 總數。</p>
-          </div>
-        </div>
-      </section>
+  <!-- SECTION:HERO-START -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">NO-BALL MOVEMENT TRAINING</span>
+        <h1 class="hero-title">場上每一步，都決定<span class="hero-title-accent">勝負</span></h1>
+        <p class="hero-subtitle">用高強度訓練，建立比對手更快的無球跑動與閱讀比賽能力。</p>
+        <a class="hero-action" href=".contact">立即展開訓練 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="court-card"></div>
+      </div>
+    </div>
+  </header>
+  <!-- SECTION:HERO-END -->
 
-      <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
-        <div class="panel-heading">
-          <h2 id="result-title">需求試算結果</h2>
-          <p class="query-status" id="query-status">輸入資料後按「查詢」計算。</p>
-        </div>
-        <div class="result-content">
-          <div id="result-output">
-            <div class="empty-state">查詢結果會列出每筆專案的 Wafer Request。</div>
+  <!-- SECTION:ABOUT-START -->
+  <section class="section about">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-kicker">ABOUT THE COACH</p>
+        <h2 class="section-title">用經驗讀懂每一次跑動</h2>
+      </div>
+      <div class="about-grid">
+        <article class="about-story">
+          <span class="about-label">講師背景故事</span>
+          <p class="about-text">曾於校隊與業餘聯盟累積競賽經驗，長年投入籃球無球跑動註解與教學。</p>
+        </article>
+        <article class="about-philosophy">
+          <span class="about-label">教學核心理念</span>
+          <p class="about-text">訓練不只追求速度，更要學會判讀空間、掌握節奏與正確選位。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- SECTION:ABOUT-END -->
+
+  <!-- SECTION:SKILLS-START -->
+  <section class="section skills">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-kicker">5 CORE SKILLS</p>
+        <h2 class="section-title">把跑位變成進攻武器</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <span class="skill-number">01 / V-CUT</span>
+          <h3 class="skill-name">V-cut</h3>
+          <p class="skill-description">利用變向製造防守失位。</p>
+        </article>
+        <article class="skill-card">
+          <span class="skill-number">02 / BACKDOOR</span>
+          <h3 class="skill-name">Backdoor</h3>
+          <p class="skill-description">抓住防守外側時機後門切入。</p>
+        </article>
+        <article class="skill-card">
+          <span class="skill-number">03 / FLARE</span>
+          <h3 class="skill-name">Flare</h3>
+          <p class="skill-description">遠離持球點形成外側空間。</p>
+        </article>
+        <article class="skill-card">
+          <span class="skill-number">04 / SCREEN</span>
+          <h3 class="skill-name">Screen &amp; Roll</h3>
+          <p class="skill-description">利用掩護後進攻順勢空檔。</p>
+        </article>
+        <article class="skill-card">
+          <span class="skill-number">05 / RELOCATE</span>
+          <h3 class="skill-name">Relocate</h3>
+          <p class="skill-description">投籃後立即轉移到下一個得分位置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- SECTION:SKILLS-END -->
+
+  <!-- SECTION:PROJECTS-START -->
+  <section class="section projects">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-kicker">COURSE RESULTS</p>
+        <h2 class="section-title">課程成果與訓練作品</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <span class="project-index">PROJECT 01</span>
+            <h3 class="project-title">無球跑動基礎課</h3>
+            <p class="project-description">建立 V-cut、Backdoor 與空間判讀基礎。</p>
+            <button class="project-toggle" type="button" aria-expanded="false">展開成果 +</button>
+            <p class="project-detail">透過分解動作與空間練習，讓學員建立穩定、可重複的跑位選擇。</p>
           </div>
-          <div class="formula">
-            <strong>換算方式</strong>
-            Wafer Request = ［Die Demand ÷（良率 ÷ 100）÷ Die/Wafer］
+        </article>
+        <article class="project-card">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <span class="project-index">PROJECT 02</span>
+            <h3 class="project-title">進階戰術實戰</h3>
+            <p class="project-description">透過掩護、Flare 與 Relocate 完成團隊得分流程。</p>
+            <button class="project-toggle" type="button" aria-expanded="false">展開成果 +</button>
+            <p class="project-detail">在完整進攻流程中練習讀防守、設位與時機銜接。</p>
           </div>
-          <p class="footer-note">Wafer Request 依公式顯示計算結果，實際投片規劃請依製程規範確認。</p>
-        </div>
-      </section>
-    </form>
-  </main>
+        </article>
+        <article class="project-card">
+          <div class="project-band"></div>
+          <div class="project-body">
+            <span class="project-index">PROJECT 03</span>
+            <h3 class="project-title">對抗訓練成果</h3>
+            <p class="project-description">在高壓防守下提高切入時機與跑位決策效率。</p>
+            <button class="project-toggle" type="button" aria-expanded="false">展開成果 +</button>
+            <p class="project-detail">透過限制時間與防守壓力，提升實戰中的反應速度與決策品質。</p>
+          </div>
+        </article>
+      </div>
+      <div class="basketball-gallery" aria-label="籃球熱血訓練圖片集">
+        <figure class="gallery-item"><img src="assets/basketball-1.svg" alt="自製熱血籃球爆發衝刺插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-2.svg" alt="自製籃球專注投籃插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-3.svg" alt="自製籃球高速進攻插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-4.svg" alt="自製無球空間跑位插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-5.svg" alt="自製籃球對抗訓練插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-6.svg" alt="自製籃球全力衝刺插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-7.svg" alt="自製籃球目的性訓練插畫" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="assets/basketball-8.svg" alt="自製籃球團隊配合插畫" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+  <!-- SECTION:PROJECTS-END -->
+
+  <!-- SECTION:CONTACT-START -->
+  <section class="section contact">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-kicker">JOIN THE TRAINING</p>
+        <h2 class="section-title">下一場比賽，從現在開始</h2>
+      </div>
+      <div class="contact-grid">
+        <aside class="contact-card">
+          <h3>聯絡教練</h3>
+          <p class="contact-item"><strong>電子郵件</strong><a href="mailto:aq3238@gmail.com">aq3238@gmail.com</a></p>
+          <p class="contact-item"><strong>電話</strong><a href="tel:0935773726">0935773726</a></p>
+        </aside>
+        <form class="form-card" novalidate>
+          <div class="form-grid">
+            <label class="field-full">
+              <span class="form-label">姓名 *</span>
+              <input class="form-input" name="name" type="text" autocomplete="name" required>
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label>
+              <span class="form-label">電子郵件 *</span>
+              <input class="form-input" name="email" type="email" autocomplete="email" required>
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label>
+              <span class="form-label">電話 *</span>
+              <input class="form-input" name="phone" type="tel" autocomplete="tel" required>
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label class="field-full">
+              <span class="form-label">課程類型 *</span>
+              <select class="form-input" name="course" required>
+                <option value="">請選擇課程</option>
+                <option value="basics">無球跑動基礎課</option>
+                <option value="advanced">進階戰術實戰</option>
+                <option value="pressure">對抗訓練</option>
+              </select>
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <label class="field-full">
+              <span class="form-label">留言</span>
+              <textarea class="form-input" name="message" placeholder="想練習的能力或提問"></textarea>
+              <span class="field-error" aria-live="polite"></span>
+            </label>
+            <div class="field-full">
+              <button class="submit-button" type="submit">送出報名資訊</button>
+              <p class="form-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- SECTION:CONTACT-END -->
+
+  <!-- SECTION:FOOTER-START -->
+  <footer class="footer">
+    <div class="container">COURT MOVE · Basketball Off-Ball Training</div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="回到頁面頂部">↑</button>
+  <!-- SECTION:FOOTER-END -->
 
   <script>
-    const form = document.getElementById("project-form");
-    const output = document.getElementById("result-output");
-    const queryStatus = document.getElementById("query-status");
-    const numberFormat = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 2 });
-    const fieldNames = ["project", "pep", "die-per-wafer", "yield", "die-demand"];
+    /* JS:BASE-START */
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const backToTop = document.querySelector(".back-to-top");
+    const contactForm = document.querySelector(".form-card");
+    /* JS:BASE-END */
 
-    function showEmptyResult(message) {
-      output.replaceChildren();
-      const emptyState = document.createElement("div");
-      emptyState.className = "empty-state";
-      emptyState.textContent = message;
-      output.append(emptyState);
-    }
-
-    form.addEventListener("input", () => {
-      form.querySelectorAll("input").forEach((input) => input.setCustomValidity(""));
-      queryStatus.textContent = "資料已變更，請重新按「查詢」更新結果。";
-      showEmptyResult("查詢結果會列出每筆專案的 Wafer Request。");
+    /* JS:NAV-START */
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    form.addEventListener("submit", (event) => {
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "☰";
+      });
+    });
+    /* JS:NAV-END */
+
+    /* JS:HERO-START */
+    document.querySelectorAll('a[href^="."]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const selector = link.getAttribute("href");
+        const target = document.querySelector(selector);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    /* JS:HERO-END */
+
+    /* JS:PROJECTS-START */
+    document.querySelectorAll(".project-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".project-card");
+        const isOpen = card.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.textContent = isOpen ? "收合成果 −" : "展開成果 +";
+      });
+    });
+    /* JS:PROJECTS-END */
+
+    /* JS:CONTACT-START */
+    const validateField = (field) => {
+      const error = field.closest("label")?.querySelector(".field-error");
+      if (!error) return true;
+
+      let message = "";
+      if (field.value.trim() === "") {
+        message = "此欄位為必填。";
+      } else if (field.type === "email" && !field.validity.valid) {
+        message = "請輸入正確的電子郵件格式。";
+      } else if (field.type === "tel" && !/^[0-9()+\- ]{7,20}$/.test(field.value.trim())) {
+        message = "請輸入正確的電話格式。";
+      }
+
+      error.textContent = message;
+      field.setAttribute("aria-invalid", String(Boolean(message)));
+      return message === "";
+    };
+
+    contactForm.querySelectorAll(".form-input").forEach((field) => {
+      field.addEventListener("blur", () => validateField(field));
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
+    });
+
+    contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      const rows = Array.from(form.querySelectorAll("tbody tr"));
-      const projects = [];
-      let hasInput = false;
+      const requiredFields = Array.from(contactForm.querySelectorAll("[required]"));
+      const isValid = requiredFields.map(validateField).every(Boolean);
+      const status = contactForm.querySelector(".form-status");
 
-      rows.forEach((row) => {
-        const inputs = fieldNames.map((name) => row.querySelector(`[name="${name}"]`));
-        const values = inputs.map((input) => input.value.trim());
-        const populated = values.some(Boolean);
-        inputs.forEach((input) => input.setCustomValidity(""));
-
-        if (!populated) return;
-        hasInput = true;
-
-        inputs.forEach((input, index) => {
-          if (!values[index]) input.setCustomValidity("已開始填寫此專案，請完成所有必填欄位。");
-        });
-
-        if (inputs.some((input) => !input.checkValidity())) return;
-
-        const diePerWafer = Number(values[2]);
-        const yieldPercent = Number(values[3]);
-        const dieDemand = Number(values[4]);
-        projects.push({
-          project: values[0],
-          pep: values[1],
-          dieDemand,
-          waferRequest: dieDemand / (yieldPercent / 100) / diePerWafer
-        });
-      });
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      if (!isValid) {
+        status.textContent = "請修正標示欄位後再送出。";
         return;
       }
 
-      if (!hasInput) {
-        queryStatus.textContent = "請至少輸入一筆完整專案資料。";
-        showEmptyResult("目前沒有可查詢的專案資料。");
-        return;
-      }
-
-      const table = document.createElement("table");
-      table.className = "results-table";
-      const header = document.createElement("thead");
-      const headerRow = document.createElement("tr");
-      ["Project", "PEP", "Die Demand", "Wafer Request"].forEach((label) => {
-        const cell = document.createElement("th");
-        cell.scope = "col";
-        cell.textContent = label;
-        headerRow.append(cell);
-      });
-      header.append(headerRow);
-      table.append(header);
-
-      const body = document.createElement("tbody");
-      projects.forEach((project) => {
-        const row = document.createElement("tr");
-        [project.project, project.pep, `${numberFormat.format(project.dieDemand)} 顆`, `${numberFormat.format(project.waferRequest)} 片`]
-          .forEach((value) => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.append(cell);
-          });
-        body.append(row);
-      });
-      table.append(body);
-      const tableWrap = document.createElement("div");
-      tableWrap.className = "results-table-wrap";
-      tableWrap.append(table);
-      output.replaceChildren(tableWrap);
-      queryStatus.textContent = `已完成 ${projects.length} 筆專案試算。`;
+      status.textContent = "資料已填寫完成，感謝您的報名！";
+      contactForm.reset();
     });
+    /* JS:CONTACT-END */
+
+    /* JS:FOOTER-START */
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    /* JS:FOOTER-END */
   </script>
 </body>
 </html>

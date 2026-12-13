@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#18243a"/><path d="M0 360L800 250V600H0Z" fill="#b57545"/><path d="M0 360L800 250" stroke="#ffc21c" stroke-width="16"/><path d="M400 300V600" stroke="#fff8e8" stroke-width="8" opacity=".5"/>
+  <g fill="#101827" stroke="#ffc21c" stroke-width="5"><circle cx="270" cy="220" r="40"/><path d="M260 260L205 380L330 380L360 290Z"/><path d="M215 374L145 490M325 374L390 490M250 270L170 330M340 292L430 220" fill="none" stroke-width="30" stroke-linecap="round"/><circle cx="430" cy="220" r="32" fill="#ff7a18" stroke="#101827"/></g>
+  <g transform="translate(300 35) scale(.7)" fill="#101827" stroke="#fff8e8" stroke-width="6"><circle cx="270" cy="220" r="40"/><path d="M260 260L205 380L330 380L360 290Z"/><path d="M215 374L145 490M325 374L390 490" fill="none" stroke-width="30" stroke-linecap="round"/></g>
+  <text x="55" y="72" fill="#ffc21c" font-family="Arial,sans-serif" font-size="44" font-weight="900">TRAIN WITH PURPOSE</text>
+</svg>

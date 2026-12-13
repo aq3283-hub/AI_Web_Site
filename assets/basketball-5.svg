@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0d1724"/><circle cx="400" cy="300" r="230" fill="#ff4a16" opacity=".28"/><circle cx="400" cy="300" r="150" fill="none" stroke="#ffc21c" stroke-width="16" stroke-dasharray="18 14"/>
+  <g fill="#111827" stroke="#ffc21c" stroke-width="5"><circle cx="400" cy="125" r="45"/><path d="M390 170L320 310L470 310L510 210Z"/><path d="M330 302L220 430M465 302L590 420" fill="none" stroke-width="32" stroke-linecap="round"/><path d="M355 190L250 130M465 190L570 125" fill="none" stroke-width="28" stroke-linecap="round"/><circle cx="570" cy="125" r="36" fill="#ff7a18" stroke="#111827"/></g>
+  <path d="M180 520H620" stroke="#fff8e8" stroke-width="12" opacity=".45"/><text x="400" y="565" fill="#fff8e8" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="900">BATTLE EVERY POSSESSION</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#111827"/><path d="M0 0L800 0L520 600H0Z" fill="#ff3d00" opacity=".32"/><path d="M0 420L800 260V600H0Z" fill="#21415a"/><path d="M70 600L650 220" stroke="#ffc21c" stroke-width="18" stroke-dasharray="36 24"/>
+  <g fill="#0a0f18" stroke="#fff8e8" stroke-width="5"><circle cx="430" cy="150" r="42"/><path d="M420 194L335 340L480 340L520 240Z"/><path d="M350 330L230 420M475 332L590 410" fill="none" stroke-width="32" stroke-linecap="round"/><path d="M410 210L300 155M470 220L560 115" fill="none" stroke-width="28" stroke-linecap="round"/><circle cx="560" cy="115" r="34" fill="#ff7a18" stroke="#111827"/></g>
+  <text x="55" y="92" fill="#ffc21c" font-family="Arial,sans-serif" font-size="62" font-weight="900">FAST BREAK</text>
+</svg>
