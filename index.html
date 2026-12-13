@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f7fb">
+  <meta name="theme-color" content="#11100d">
   <title>良率需求換算</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
-      color: #17243b;
-      background: #f4f7fb;
+      color: #f7f1df;
+      background: #11100d;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
-      --muted: #718096;
-      --line: #e5eaf2;
-      --blue: #315ee8;
-      --blue-dark: #244bc4;
+      --muted: #b9ad91;
+      --line: rgba(214, 179, 92, .18);
+      --gold: #d8b45c;
+      --gold-light: #f2d98a;
+      --gold-dark: #a98235;
     }
 
     * { box-sizing: border-box; }
@@ -26,8 +27,9 @@
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 86% 0%, rgba(49, 94, 232, .08), transparent 34rem),
-        #f4f7fb;
+        radial-gradient(ellipse at 86% 0%, rgba(216, 180, 92, .12), transparent 34rem),
+        radial-gradient(ellipse at 12% 100%, rgba(169, 130, 53, .08), transparent 30rem),
+        #11100d;
     }
 
     .page {
@@ -41,7 +43,7 @@
       align-items: center;
       gap: 9px;
       margin: 0 0 12px;
-      color: var(--blue);
+      color: var(--gold);
       font-size: 12px;
       font-weight: 750;
       letter-spacing: .13em;
@@ -51,7 +53,8 @@
       width: 9px;
       height: 9px;
       border-radius: 3px;
-      background: var(--blue);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      box-shadow: 0 0 18px rgba(216, 180, 92, .18);
       transform: rotate(45deg);
     }
 
@@ -70,17 +73,16 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      grid-template-columns: 1fr;
       gap: 20px;
-      align-items: start;
     }
 
     .panel {
       overflow: hidden;
-      border: 1px solid rgba(224, 231, 241, .9);
+      border: 1px solid rgba(216, 180, 92, .16);
       border-radius: 16px;
-      background: #fff;
-      box-shadow: 0 12px 36px rgba(32, 54, 92, .055);
+      background: rgba(24, 22, 17, .96);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .32);
     }
 
     .panel-heading {
@@ -100,88 +102,113 @@
       font-size: 13px;
     }
 
-    .form-content { padding: 22px 24px 24px; }
+    .form-content { padding: 18px 24px 24px; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 19px 16px;
+    .input-table-scroll { overflow-x: auto; }
+
+    .input-table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: separate;
+      border-spacing: 8px 10px;
+      table-layout: fixed;
     }
 
-    .field { min-width: 0; }
-    .field-wide { grid-column: 1 / -1; }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      color: #34425a;
+    .input-table th {
+      padding: 0 4px;
+      color: #d8cdb2;
       font-size: 13px;
       font-weight: 650;
+      text-align: left;
     }
 
-    .required { color: #df5361; }
+    .input-table th:first-child { width: 42px; }
+    .input-table th:nth-child(2) { width: 22%; }
+    .input-table th:nth-child(3) { width: 18%; }
+    .input-table th:nth-child(4),
+    .input-table th:nth-child(5) { width: 15%; }
+    .input-table th:nth-child(6) { width: 20%; }
+    .input-table td { padding: 0; }
+    .input-table input { min-width: 0; }
+    .row-number {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .required { color: var(--gold-light); }
 
     input {
       width: 100%;
       height: 44px;
       padding: 0 12px;
-      border: 1px solid #dce3ed;
+      border: 1px solid rgba(216, 180, 92, .22);
       border-radius: 8px;
       outline: none;
-      background: #fff;
-      color: #17243b;
+      background: #0f0e0b;
+      color: #f7f1df;
       font: inherit;
       font-size: 14px;
       transition: border-color .15s, box-shadow .15s;
     }
 
-    input::placeholder { color: #a4afbe; }
+    input::placeholder { color: #7e755e; }
 
     input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(49, 94, 232, .12);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(216, 180, 92, .12);
     }
 
-    .input-unit { position: relative; }
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
 
-    .input-unit input { padding-right: 58px; }
+    .query-button {
+      min-width: 112px;
+      height: 42px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #17140d;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+    }
 
-    .unit {
-      position: absolute;
-      top: 50%;
-      right: 12px;
-      color: #8490a2;
+    .query-button:hover { background: linear-gradient(135deg, #f7e39a, #c29a45); }
+    .query-button:focus-visible { outline: 3px solid rgba(216, 180, 92, .28); outline-offset: 2px; }
+    .form-hint, .query-status {
+      margin: 0;
+      color: var(--muted);
       font-size: 12px;
-      pointer-events: none;
-      transform: translateY(-50%);
-    }
-
-    .helper {
-      margin: 7px 0 0;
-      color: #8792a3;
-      font-size: 11px;
-      line-height: 1.5;
     }
 
     .result-panel {
-      color: #fff;
-      border-color: #244bc4;
-      background: linear-gradient(145deg, #315ee8, #2548bc);
-      box-shadow: 0 16px 38px rgba(44, 79, 190, .19);
+      color: #f7f1df;
+      border-color: rgba(216, 180, 92, .42);
+      background:
+        linear-gradient(145deg, rgba(216, 180, 92, .10), transparent 42%),
+        linear-gradient(145deg, #211e16, #17140f);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 226, 150, .08);
     }
 
-    .result-panel .panel-heading { border-color: rgba(255, 255, 255, .16); }
-    .result-panel .panel-heading p { color: rgba(255, 255, 255, .72); }
-    .result-panel .panel-heading h2 { color: #fff; }
+    .result-panel .panel-heading { border-color: rgba(216, 180, 92, .18); }
+    .result-panel .panel-heading p { color: #cbbf9f; }
+    .result-panel .panel-heading h2 { color: var(--gold-light); }
     .result-content { padding: 20px 24px 24px; }
 
     .primary-result {
       padding: 4px 0 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, .18);
+      border-bottom: 1px solid rgba(216, 180, 92, .20);
     }
 
     .result-label {
-      color: rgba(255, 255, 255, .76);
+      color: #cbbf9f;
       font-size: 13px;
       font-weight: 600;
     }
@@ -201,7 +228,7 @@
     }
 
     .result-number span {
-      color: rgba(255, 255, 255, .78);
+      color: #cbbf9f;
       font-size: 14px;
     }
 
@@ -212,28 +239,46 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, .13);
-      color: rgba(255, 255, 255, .78);
+      border-bottom: 1px solid rgba(216, 180, 92, .13);
+      color: #cbbf9f;
       font-size: 13px;
     }
 
     .result-row:last-child { border-bottom: 0; }
-    .result-row strong { color: #fff; font-size: 14px; font-weight: 650; text-align: right; }
+    .result-row strong { color: var(--gold-light); font-size: 14px; font-weight: 650; text-align: right; }
 
     .empty-state {
       padding: 24px 0;
-      color: rgba(255, 255, 255, .78);
+      color: #cbbf9f;
       font-size: 13px;
       line-height: 1.7;
     }
 
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #f7f1df;
+      font-size: 13px;
+    }
+
+    .results-table th, .results-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(216, 180, 92, .16);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .results-table th { color: #cbbf9f; font-weight: 600; }
+    .results-table td:last-child { font-weight: 700; text-align: right; }
+    .results-table-wrap { overflow-x: auto; }
+
     .formula {
       margin-top: 16px;
       padding: 12px 13px;
-      border: 1px solid rgba(255, 255, 255, .17);
+      border: 1px solid rgba(216, 180, 92, .18);
       border-radius: 8px;
-      background: rgba(255, 255, 255, .08);
-      color: rgba(255, 255, 255, .78);
+      background: rgba(216, 180, 92, .07);
+      color: #cbbf9f;
       font-size: 11px;
       line-height: 1.7;
     }
@@ -241,26 +286,25 @@
     .formula strong {
       display: block;
       margin-bottom: 3px;
-      color: #fff;
+      color: var(--gold-light);
       font-size: 11px;
     }
 
     .footer-note {
       margin: 17px 0 0;
-      color: #8792a3;
+      color: #81775f;
       font-size: 11px;
       line-height: 1.6;
     }
 
     @media (max-width: 760px) {
       .page { width: min(560px, calc(100% - 28px)); padding-top: 32px; }
-      .workspace { grid-template-columns: 1fr; gap: 16px; }
+      .workspace { gap: 16px; }
     }
 
     @media (max-width: 420px) {
-      .form-grid { grid-template-columns: 1fr; gap: 16px; }
-      .field-wide { grid-column: auto; }
-      .panel-heading, .form-content, .result-content { padding-left: 18px; padding-right: 18px; }
+      .panel-heading, .form-content, .result-content { padding-left: 14px; padding-right: 14px; }
+      .form-actions { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
@@ -268,54 +312,74 @@
   <main class="page">
     <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>PRODUCTION PLANNING</p>
     <h1>良率需求換算</h1>
-    <p class="intro">輸入專案需求與生產條件，即時換算 Wafer Request。</p>
+    <p class="intro">最多輸入五筆專案資料，按下查詢後換算各專案的 Wafer Request。</p>
 
-    <div class="workspace">
+    <form class="workspace" id="project-form" novalidate>
       <section class="panel" aria-labelledby="input-title">
         <div class="panel-heading">
           <h2 id="input-title">專案與生產條件</h2>
-          <p>填寫需求及換算參數，計算結果將即時更新。</p>
+          <p>每列輸入一個專案；未使用的列可留白，已填寫的列需補齊所有欄位。</p>
         </div>
         <div class="form-content">
-          <div class="form-grid">
-            <div class="field">
-              <label for="project">Project <span class="required">*</span></label>
-              <input id="project" name="project" type="text" placeholder="輸入專案名稱" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="pep">PEP <span class="required">*</span></label>
-              <input id="pep" name="pep" type="text" placeholder="輸入 PEP" autocomplete="off" required>
-            </div>
-            <div class="field field-wide">
-              <label for="die-demand">Die Demand <span class="required">*</span></label>
-              <div class="input-unit">
-                <input id="die-demand" name="die-demand" type="number" min="1" step="1" inputmode="numeric" placeholder="輸入 Die Demand" required>
-                <span class="unit">顆</span>
-              </div>
-              <p class="helper">預計交付的良品 Die 總數。</p>
-            </div>
-            <div class="field">
-              <label for="die-per-wafer">Die/Wafer <span class="required">*</span></label>
-              <div class="input-unit">
-                <input id="die-per-wafer" name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" placeholder="例如：800" required>
-                <span class="unit">Die</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="yield">良率 <span class="required">*</span></label>
-              <div class="input-unit">
-                <input id="yield" name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" placeholder="例如：90" required>
-                <span class="unit">%</span>
-              </div>
-            </div>
-            <div class="field field-wide">
-              <label for="wafer-request">Wafer Request</label>
-              <div class="input-unit">
-                <input id="wafer-request" name="wafer-request" type="text" placeholder="自動計算" readonly aria-live="polite">
-                <span class="unit">片</span>
-              </div>
-              <p class="helper">依 Die Demand、良率及 Die/Wafer 自動計算。</p>
-            </div>
+          <div class="input-table-scroll">
+            <table class="input-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Project <span class="required">*</span></th>
+                  <th scope="col">PEP <span class="required">*</span></th>
+                  <th scope="col">Die/Wafer <span class="required">*</span></th>
+                  <th scope="col">良率 (%) <span class="required">*</span></th>
+                  <th scope="col">Die Demand <span class="required">*</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-number">1</td>
+                  <td><input name="project" type="text" aria-label="第 1 筆 Project" autocomplete="off"></td>
+                  <td><input name="pep" type="text" aria-label="第 1 筆 PEP" autocomplete="off"></td>
+                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 1 筆 Die/Wafer"></td>
+                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 1 筆良率"></td>
+                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 1 筆 Die Demand"></td>
+                </tr>
+                <tr>
+                  <td class="row-number">2</td>
+                  <td><input name="project" type="text" aria-label="第 2 筆 Project" autocomplete="off"></td>
+                  <td><input name="pep" type="text" aria-label="第 2 筆 PEP" autocomplete="off"></td>
+                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 2 筆 Die/Wafer"></td>
+                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 2 筆良率"></td>
+                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 2 筆 Die Demand"></td>
+                </tr>
+                <tr>
+                  <td class="row-number">3</td>
+                  <td><input name="project" type="text" aria-label="第 3 筆 Project" autocomplete="off"></td>
+                  <td><input name="pep" type="text" aria-label="第 3 筆 PEP" autocomplete="off"></td>
+                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 3 筆 Die/Wafer"></td>
+                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 3 筆良率"></td>
+                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 3 筆 Die Demand"></td>
+                </tr>
+                <tr>
+                  <td class="row-number">4</td>
+                  <td><input name="project" type="text" aria-label="第 4 筆 Project" autocomplete="off"></td>
+                  <td><input name="pep" type="text" aria-label="第 4 筆 PEP" autocomplete="off"></td>
+                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 4 筆 Die/Wafer"></td>
+                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 4 筆良率"></td>
+                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 4 筆 Die Demand"></td>
+                </tr>
+                <tr>
+                  <td class="row-number">5</td>
+                  <td><input name="project" type="text" aria-label="第 5 筆 Project" autocomplete="off"></td>
+                  <td><input name="pep" type="text" aria-label="第 5 筆 PEP" autocomplete="off"></td>
+                  <td><input name="die-per-wafer" type="number" min="1" step="1" inputmode="numeric" aria-label="第 5 筆 Die/Wafer"></td>
+                  <td><input name="yield" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" aria-label="第 5 筆良率"></td>
+                  <td><input name="die-demand" type="number" min="1" step="1" inputmode="numeric" aria-label="第 5 筆 Die Demand"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="form-actions">
+            <button class="query-button" type="submit">查詢</button>
+            <p class="form-hint">Die Demand 為預計交付的良品 Die 總數。</p>
           </div>
         </div>
       </section>
@@ -323,11 +387,11 @@
       <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
         <div class="panel-heading">
           <h2 id="result-title">需求試算結果</h2>
-          <p id="result-project">等待輸入需求資料</p>
+          <p class="query-status" id="query-status">輸入資料後按「查詢」計算。</p>
         </div>
         <div class="result-content">
           <div id="result-output">
-            <div class="empty-state">請填入 Project、PEP、Die Demand、Die/Wafer 及良率，即可查看 Wafer Request。</div>
+            <div class="empty-state">查詢結果會列出每筆專案的 Wafer Request。</div>
           </div>
           <div class="formula">
             <strong>換算方式</strong>
@@ -336,68 +400,104 @@
           <p class="footer-note">Wafer Request 依公式顯示計算結果，實際投片規劃請依製程規範確認。</p>
         </div>
       </section>
-    </div>
+    </form>
   </main>
 
   <script>
-    const fields = {
-      project: document.getElementById("project"),
-      pep: document.getElementById("pep"),
-      dieDemand: document.getElementById("die-demand"),
-      diePerWafer: document.getElementById("die-per-wafer"),
-      yield: document.getElementById("yield"),
-      waferRequest: document.getElementById("wafer-request")
-    };
+    const form = document.getElementById("project-form");
     const output = document.getElementById("result-output");
-    const projectSummary = document.getElementById("result-project");
+    const queryStatus = document.getElementById("query-status");
     const numberFormat = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 2 });
-    const integerFormat = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 0 });
+    const fieldNames = ["project", "pep", "die-per-wafer", "yield", "die-demand"];
 
-    function readPositiveNumber(field, max) {
-      const value = Number(field.value);
-      if (field.value.trim() === "" || !Number.isFinite(value) || value <= 0 || (max && value > max)) {
-        return null;
-      }
-      return value;
+    function showEmptyResult(message) {
+      output.replaceChildren();
+      const emptyState = document.createElement("div");
+      emptyState.className = "empty-state";
+      emptyState.textContent = message;
+      output.append(emptyState);
     }
 
-    function updateResult() {
-      const dieDemand = readPositiveNumber(fields.dieDemand);
-      const diePerWafer = readPositiveNumber(fields.diePerWafer);
-      const yieldPercent = readPositiveNumber(fields.yield, 100);
-      const project = fields.project.value.trim();
-      const pep = fields.pep.value.trim();
+    form.addEventListener("input", () => {
+      form.querySelectorAll("input").forEach((input) => input.setCustomValidity(""));
+      queryStatus.textContent = "資料已變更，請重新按「查詢」更新結果。";
+      showEmptyResult("查詢結果會列出每筆專案的 Wafer Request。");
+    });
 
-      projectSummary.textContent = project || pep
-        ? [project, pep ? `PEP ${pep}` : ""].filter(Boolean).join(" · ")
-        : "等待輸入需求資料";
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const rows = Array.from(form.querySelectorAll("tbody tr"));
+      const projects = [];
+      let hasInput = false;
 
-      if (!project || !pep || dieDemand === null || diePerWafer === null || yieldPercent === null) {
-        fields.waferRequest.value = "";
-        output.innerHTML = '<div class="empty-state">請填入 Project、PEP、Die Demand、Die/Wafer 及良率，即可查看 Wafer Request。</div>';
+      rows.forEach((row) => {
+        const inputs = fieldNames.map((name) => row.querySelector(`[name="${name}"]`));
+        const values = inputs.map((input) => input.value.trim());
+        const populated = values.some(Boolean);
+        inputs.forEach((input) => input.setCustomValidity(""));
+
+        if (!populated) return;
+        hasInput = true;
+
+        inputs.forEach((input, index) => {
+          if (!values[index]) input.setCustomValidity("已開始填寫此專案，請完成所有必填欄位。");
+        });
+
+        if (inputs.some((input) => !input.checkValidity())) return;
+
+        const diePerWafer = Number(values[2]);
+        const yieldPercent = Number(values[3]);
+        const dieDemand = Number(values[4]);
+        projects.push({
+          project: values[0],
+          pep: values[1],
+          dieDemand,
+          waferRequest: dieDemand / (yieldPercent / 100) / diePerWafer
+        });
+      });
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
         return;
       }
 
-      const yieldRatio = yieldPercent / 100;
-      const theoreticalWafers = dieDemand / yieldRatio / diePerWafer;
-      const waferRequest = theoreticalWafers;
-      fields.waferRequest.value = numberFormat.format(waferRequest);
+      if (!hasInput) {
+        queryStatus.textContent = "請至少輸入一筆完整專案資料。";
+        showEmptyResult("目前沒有可查詢的專案資料。");
+        return;
+      }
 
-      output.innerHTML = `
-        <div class="primary-result">
-          <div class="result-label">Wafer Request</div>
-          <div class="result-number"><strong>${numberFormat.format(waferRequest)}</strong><span>片</span></div>
-        </div>
-        <ul class="result-list">
-          <li class="result-row"><span>Die Demand</span><strong>${integerFormat.format(dieDemand)} 顆</strong></li>
-          <li class="result-row"><span>Die/Wafer</span><strong>${integerFormat.format(diePerWafer)} Die</strong></li>
-          <li class="result-row"><span>良率</span><strong>${numberFormat.format(yieldPercent)}%</strong></li>
-          <li class="result-row"><span>Wafer Request 公式計算值</span><strong>${numberFormat.format(waferRequest)} 片</strong></li>
-        </ul>
-      `;
-    }
+      const table = document.createElement("table");
+      table.className = "results-table";
+      const header = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["Project", "PEP", "Die Demand", "Wafer Request"].forEach((label) => {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        headerRow.append(cell);
+      });
+      header.append(headerRow);
+      table.append(header);
 
-    Object.values(fields).forEach((field) => field.addEventListener("input", updateResult));
+      const body = document.createElement("tbody");
+      projects.forEach((project) => {
+        const row = document.createElement("tr");
+        [project.project, project.pep, `${numberFormat.format(project.dieDemand)} 顆`, `${numberFormat.format(project.waferRequest)} 片`]
+          .forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          });
+        body.append(row);
+      });
+      table.append(body);
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "results-table-wrap";
+      tableWrap.append(table);
+      output.replaceChildren(tableWrap);
+      queryStatus.textContent = `已完成 ${projects.length} 筆專案試算。`;
+    });
   </script>
 </body>
 </html>
